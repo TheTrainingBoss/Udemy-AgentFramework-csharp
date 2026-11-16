@@ -40,17 +40,11 @@ Console.WriteLine("Reasoning Token Count: " + response.Usage?.ReasoningTokenCoun
 ChatClientAgent agentwithreasoningeffort = client
         .GetChatClient("gpt-5")
         .AsAIAgent(
-            //reasoningEffortLevel: ReasoningEffortLevel.Low  //Yeah no, not that easy :) 
             options: new ChatClientAgentOptions
             {
                 ChatOptions = new ChatOptions
                 {
-#pragma warning disable OPENAI001
-                    RawRepresentationFactory = _ => new ChatCompletionOptions
-                    {
-                        ReasoningEffortLevel = ChatReasoningEffortLevel.High,                         
-                    }
-#pragma warning restore OPENAI001
+                    Reasoning = new() {Effort = ReasoningEffort.High} 
                 }
             }
         );
