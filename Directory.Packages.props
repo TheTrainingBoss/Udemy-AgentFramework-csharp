@@ -14,7 +14,7 @@
 
     <MicrosoftExtensionsAIVersion>11.0.1</MicrosoftExtensionsAIVersion>
     <MicrosoftExtensionsVersion>11.0.0</MicrosoftExtensionsVersion>
-    <OpenTelemetryVersion>1.21.1</OpenTelemetryVersion>
+    <OpenTelemetryVersion>1.21.0</OpenTelemetryVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Microsoft Agent Framework (stable)">
