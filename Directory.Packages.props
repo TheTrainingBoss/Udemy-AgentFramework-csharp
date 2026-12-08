@@ -10,11 +10,11 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
 
     <!-- Microsoft Agent Framework: the ONE stable version used everywhere -->
-    <AgentFrameworkVersion>1.28.0</AgentFrameworkVersion>
+    <AgentFrameworkVersion>1.29.0</AgentFrameworkVersion>
 
-    <MicrosoftExtensionsAIVersion>10.11.0</MicrosoftExtensionsAIVersion>
-    <MicrosoftExtensionsVersion>10.0.14</MicrosoftExtensionsVersion>
-    <OpenTelemetryVersion>1.20.1</OpenTelemetryVersion>
+    <MicrosoftExtensionsAIVersion>11.0.1</MicrosoftExtensionsAIVersion>
+    <MicrosoftExtensionsVersion>11.0.0</MicrosoftExtensionsVersion>
+    <OpenTelemetryVersion>1.21.1</OpenTelemetryVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Microsoft Agent Framework (stable)">
@@ -23,7 +23,6 @@
     <PackageVersion Include="Microsoft.Agents.AI.Anthropic" Version="$(AgentFrameworkVersion)" />
     <PackageVersion Include="Microsoft.Agents.AI.OpenAI" Version="$(AgentFrameworkVersion)" />
     <PackageVersion Include="Microsoft.Agents.AI.Workflows" Version="$(AgentFrameworkVersion)" />
-    <PackageVersion Include="Microsoft.Agents.AI.GitHub.Copilot" Version="$(AgentFrameworkVersion)" />
   </ItemGroup>
 
   <!--
@@ -32,10 +31,11 @@
     Move a package to the stable group once Microsoft ships a stable release of it.
   -->
   <ItemGroup Label="Agent Framework add-ons (preview only)">
-    <PackageVersion Include="Microsoft.Agents.AI.CosmosNoSql" Version="1.28.0-preview.261106.1" />
-    <PackageVersion Include="Microsoft.Agents.AI.DevUI" Version="1.28.0-preview.261106.1" />
-    <PackageVersion Include="Microsoft.Agents.AI.Foundry" Version="1.28.0-preview.261106.1" />
-    <PackageVersion Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore" Version="1.28.0-preview.261106.1" />
+    <PackageVersion Include="Microsoft.Agents.AI.CosmosNoSql" Version="1.29.0-preview.261207.1" />
+    <PackageVersion Include="Microsoft.Agents.AI.DevUI" Version="1.29.0-preview.261207.1" />
+    <PackageVersion Include="Microsoft.Agents.AI.Foundry" Version="1.29.0-preview.261207.1" />
+    <PackageVersion Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore" Version="1.29.0-preview.261207.1" />
+    <PackageVersion Include="Microsoft.Agents.AI.Copilot" Version="1.29.0-preview.261207.1" />
   </ItemGroup>
 
   <ItemGroup Label="Microsoft.Extensions">
@@ -46,17 +46,17 @@
   </ItemGroup>
 
   <ItemGroup Label="Azure">
-    <PackageVersion Include="Azure.AI.Projects" Version="3.0.0-beta.6" />
+    <PackageVersion Include="Azure.AI.Projects" Version="3.0.0" />
     <PackageVersion Include="Azure.Identity" Version="1.21.0" />
     <PackageVersion Include="Azure.Monitor.OpenTelemetry.Exporter" Version="1.10.0" />
-    <PackageVersion Include="Azure.Search.Documents" Version="12.0.0" />
+    <PackageVersion Include="Azure.Search.Documents" Version="12.1.0" />
   </ItemGroup>
 
   <ItemGroup Label="Model providers and other">
     <PackageVersion Include="AGUI.Client" Version="1.0.1" />
     <PackageVersion Include="CommunityToolkit.VectorData.AzureAISearch" Version="1.0.1" />
-    <PackageVersion Include="Google_GenerativeAI.Microsoft" Version="3.6.8" />
-    <PackageVersion Include="Microsoft.AI.Foundry.Local" Version="2.3.1" />
+    <PackageVersion Include="Google_GenerativeAI.Microsoft" Version="4.1.0" />
+    <PackageVersion Include="Microsoft.AI.Foundry.Local" Version="2.5.0" />
     <PackageVersion Include="Mistral.SDK" Version="2.3.1" />
     <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
     <PackageVersion Include="OllamaSharp" Version="5.5.2" />

@@ -1,23 +1,33 @@
 ﻿using System.Diagnostics;
-using GitHub.Copilot;
+using Microsoft.Copilot;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
 
 await using CopilotClient client = new CopilotClient(new CopilotClientOptions
 {
-    UseLoggedInUser = false,
-    GitHubToken = "<YOUR_GITHUB_TOKEN>"
+    Mode = CopilotClientMode.CodingAgent,
+    GitHub = new ClientGitHubOptions
+    {
+        UseLoggedInUser = false,  //Turn to true if you want to use gh auth login in the terminal instead of using a token
+        Token = "<YOUR_GITHUB_TOKEN>"
+    }
 });
 
 await client.StartAsync();
 
-AIAgent agent = client.AsAIAgent(new SessionConfig
+AIAgent agent = client.AsAIAgent(new CreateSessionOptions
 {
-    Model = "gpt-5-mini",
+    Model = "gpt-6-luna",
     WorkingDirectory = Environment.CurrentDirectory,
-    OnPermissionRequest = PermissionHandler.ApproveAll,
-    Tools = [AIFunctionFactory.Create(GetWeather, "get_weather")]
+    Permissions = new SessionPermissionOptions
+    {
+        OnRequest = PermissionHandler.ApproveAll
+    },
+    Tools = new SessionToolOptions
+    {
+        Definitions = [AIFunctionFactory.Create(GetWeather, "get_weather")]
+    }
 });
 
 Stopwatch stopwatch = Stopwatch.StartNew();
